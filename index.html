@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AT XIT iOS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>AT XIT iOS</title>
+<style>
+:root{--red:#ff1824;--bg:#050505;--panel:#111;--panel2:#171717;--muted:#aaa;--line:#292929}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f4f4;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:86px}
+header{padding:18px 16px 14px;border-bottom:3px solid var(--red);background:#0b0b0b;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:20px;font-weight:800;letter-spacing:.5px}.brand span{color:var(--red)}.ver{font-size:11px;color:#aaa}
+.status{margin:14px 14px 10px;padding:13px 14px;background:#0d0d0d;border-left:3px solid var(--red);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.status small{display:block;color:#aaa;margin-top:4px}.orb{width:54px;height:54px;border:3px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font-size:23px;box-shadow:0 0 18px #ff182433}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:0 12px;margin:12px 0}
+nav button{background:#141414;border:1px solid #262626;color:#ddd;padding:11px 4px;border-radius:3px;font-size:11px;font-weight:700}
+nav button.active{border-color:var(--red);color:var(--red);background:#1a0b0c}
+main{padding:0 12px}.section{display:none}.section.active{display:block}
+.panel{background:var(--panel);border:1px solid #242424;border-top:2px solid var(--red);padding:14px;margin:10px 0;border-radius:3px}
+h2{font-size:14px;color:var(--red);margin:0 0 13px;text-transform:uppercase;letter-spacing:.6px}
+h3{font-size:14px;margin:0 0 7px}.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #242424}.row:last-child{border:0}
+label{font-size:13px}.toggle{appearance:none;width:42px;height:23px;border-radius:20px;background:#303030;position:relative;outline:none;flex:none;transition:.2s}.toggle:before{content:"";position:absolute;width:17px;height:17px;left:3px;top:3px;border-radius:50%;background:#eee;transition:.2s}.toggle:checked{background:#8e1018}.toggle:checked:before{left:22px;background:var(--red)}
+input[type=range]{width:100%;accent-color:var(--red)}input[type=text],select{background:#080808;color:white;border:1px solid #333;padding:10px;border-radius:3px;width:100%;margin-top:7px}
+.btn{background:var(--red);border:0;color:#fff;font-weight:800;padding:12px 15px;border-radius:3px;width:100%;margin-top:10px}.btn.secondary{background:#202020;border:1px solid #393939;color:#eee}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#090909;padding:12px;border:1px solid #282828}.stat b{font-size:22px;color:var(--red);display:block}.stat span{font-size:11px;color:#aaa}
+.cross-wrap{height:170px;background:#080808;border:1px solid #292929;display:grid;place-items:center;position:relative;overflow:hidden;margin-top:10px}
+.cross{width:var(--cs,30px);height:var(--cs,30px);position:relative}.cross:before,.cross:after{content:"";position:absolute;background:var(--cc,#ff1824);left:50%;top:50%;transform:translate(-50%,-50%)}.cross:before{width:2px;height:100%}.cross:after{height:2px;width:100%}
+#arena{height:260px;background:#090909;border:1px solid #292929;position:relative;overflow:hidden;touch-action:manipulation;margin-top:10px}
+.target{position:absolute;width:38px;height:38px;border:3px solid var(--red);border-radius:50%;background:#ff182422;box-shadow:0 0 15px #ff182455}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0b0b0b;border-top:1px solid #292929;padding:10px 15px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;color:#aaa;font-size:10px}
+.bottom span{display:grid;justify-items:center;gap:4px}.bottom b{color:var(--red);font-size:17px}
+footer{text-align:center;color:#666;font-size:10px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="brand">AT <span>XIT</span> iOS</div><div class="ver">AUXILIAR • v1.0</div></header>
+<div class="status"><div><strong>PAINEL DE TREINAMENTO</strong><small id="hello">Perfil local • pronto para usar</small></div><div class="orb">AT</div></div>
+<nav>
+<button class="active" data-tab="home">INÍCIO</button><button data-tab="aim">AIM TRAINER</button><button data-tab="sens">SENSITIVITY</button><button data-tab="cross">CROSSHAIR</button>
+</nav>
+<main>
+<section id="home" class="section active">
+<div class="panel"><h2>Central de ferramentas</h2><p class="muted">Ferramentas independentes para treinar mira, testar reflexos e organizar suas configurações. Este painel não altera arquivos nem controles internos do Free Fire.</p>
+<div class="grid"><div class="stat"><b id="best">0</b><span>MELHOR PONTUAÇÃO</span></div><div class="stat"><b id="sessions">0</b><span>TREINOS CONCLUÍDOS</span></div></div></div>
+<div class="panel"><h2>Perfil do jogador</h2><label>Nome do perfil</label><input id="profile" type="text" maxlength="24" placeholder="Digite seu apelido"><button class="btn" id="saveProfile">SALVAR PERFIL</button></div>
+<div class="panel"><h2>Acesso rápido</h2><button class="btn" onclick="showTab('aim')">INICIAR TREINAMENTO DE CAPA</button><button class="btn secondary" onclick="showTab('sens')">AJUSTAR SENSIBILIDADE</button></div>
+</section>
+<section id="aim" class="section">
+<div class="panel"><h2>Treinamento de puxada de capa</h2><p class="muted">Toque nos alvos vermelhos assim que aparecerem. O exercício treina velocidade de reação e precisão do toque; não controla a mira do jogo.</p>
+<div class="grid"><div class="stat"><b id="score">0</b><span>ACERTOS</span></div><div class="stat"><b id="time">30</b><span>SEGUNDOS</span></div></div>
+<div id="arena"><div class="muted" style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px" id="arenaHint">Toque em “Começar treino” para iniciar.</div></div>
+<button class="btn" id="start">COMEÇAR TREINO</button><p class="muted" id="result">Dica: mantenha o dedo leve e priorize a precisão.</p></div>
+<div class="panel"><h2>Como praticar</h2><p class="muted">Faça séries curtas, mantenha o aparelho estável e ajuste a sensibilidade no próprio jogo entre os treinos. Compare sua pontuação ao longo dos dias.</p></div>
+</section>
+<section id="sens" class="section">
+<div class="panel"><h2>Meus ajustes de sensibilidade</h2><p class="muted">Use estes controles para registrar e comparar suas preferências. Eles não mudam a sensibilidade do Free Fire automaticamente.</p>
+<div id="sliders"></div><button class="btn" id="saveSens">SALVAR CONFIGURAÇÕES</button><button class="btn secondary" id="resetSens">RESTAURAR PADRÃO</button><p class="muted" id="sensSaved">Alterações ainda não salvas.</p></div>
+<div class="panel"><h2>Perfil de jogo</h2><select id="style"><option>Equilibrado</option><option>Precisão</option><option>Movimentação rápida</option><option>Longa distância</option></select></div>
+</section>
+<section id="cross" class="section">
+<div class="panel"><h2>Personalizador de mira visual</h2><p class="muted">Pré-visualização para treino dentro deste aplicativo.</p><div class="cross-wrap"><div class="cross" id="crosshair"></div></div>
+<label>Tamanho: <span id="sizeVal">30</span> px</label><input type="range" id="size" min="12" max="70" value="30">
+<label>Cor da mira</label><select id="color"><option value="#ff1824">Vermelho</option><option value="#ffffff">Branco</option><option value="#00e5ff">Azul</option><option value="#39ff78">Verde</option><option value="#ffe600">Amarelo</option></select>
+<div class="row"><label>Mostrar ponto central</label><input class="toggle" type="checkbox" id="dot" checked></div>
+<button class="btn" id="saveCross">SALVAR MIRA</button></div>
+</section>
+</main>
+<footer>AT XIT iOS • Ferramenta independente de treinamento</footer>
+<div class="bottom"><span><b>⌂</b>Início</span><span><b>◎</b>Treino</span><span><b>⊙</b>Ajustes</span><span><b>＋</b>Mira</span></div>
+<script>
+const $=id=>document.getElementById(id);
+function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+const defaults={Geral:90,'Ponto vermelho':85,'Mira 2x':80,'Mira 4x':75,AWM:35,'Olhadinha':70};
+const saved=JSON.parse(localStorage.getItem('at_sens')||'null')||defaults;
+const sliderBox=$('sliders');
+Object.entries(saved).forEach(([name,val])=>{let wrap=document.createElement('div');wrap.style.padding='9px 0';wrap.innerHTML=`<div class="row" style="border:0;padding:0 0 5px"><label>${name}</label><b style="color:var(--red)" id="v_${name}">${val}</b></div><input type="range" min="0" max="200" value="${val}" data-name="${name}">`;sliderBox.append(wrap)});
+sliderBox.querySelectorAll('input').forEach(s=>s.addEventListener('input',()=> $('v_'+s.dataset.name).textContent=s.value));
+$('saveSens').onclick=()=>{let obj={};sliderBox.querySelectorAll('input').forEach(s=>obj[s.dataset.name]=+s.value);localStorage.setItem('at_sens',JSON.stringify(obj));$('sensSaved').textContent='Configurações salvas neste iPhone.'};
+$('resetSens').onclick=()=>{sliderBox.querySelectorAll('input').forEach(s=>{s.value=defaults[s.dataset.name];$('v_'+s.dataset.name).textContent=s.value});$('sensSaved').textContent='Padrões restaurados. Salve para confirmar.'};
+$('profile').value=localStorage.getItem('at_profile')||'';
+$('saveProfile').onclick=()=>{localStorage.setItem('at_profile',$('profile').value);$('hello').textContent='Perfil: '+($('profile').value||'Jogador')+' • salvo neste iPhone';};
+let best=+(localStorage.getItem('at_best')||0),sessions=+(localStorage.getItem('at_sessions')||0);$('best').textContent=best;$('sessions').textContent=sessions;
+let score=0,remaining=30,timer=null,target=null;
+function spawn(){if(target)target.remove();target=document.createElement('button');target.className='target';target.setAttribute('aria-label','Alvo');let a=$('arena');target.style.left=Math.max(0,Math.random()*(a.clientWidth-42))+'px';target.style.top=Math.max(0,Math.random()*(a.clientHeight-42))+'px';target.onclick=()=>{score++;$('score').textContent=score;spawn()};a.append(target)}
+function end(){clearInterval(timer);timer=null;if(target){target.remove();target=null} $('arenaHint').style.display='grid';$('arenaHint').textContent='Treino finalizado! Pontuação: '+score;$('start').disabled=false;$('start').textContent='TREINAR NOVAMENTE';sessions++;localStorage.setItem('at_sessions',sessions);$('sessions').textContent=sessions;if(score>best){best=score;localStorage.setItem('at_best',best);$('best').textContent=best}$('result').textContent='Treino concluído. Tente superar sua melhor pontuação!'}
+$('start').onclick=()=>{if(timer)clearInterval(timer);score=0;remaining=30;$('score').textContent='0';$('time').textContent='30';$('arenaHint').style.display='none';$('start').disabled=true;$('start').textContent='TREINANDO...';spawn();timer=setInterval(()=>{remaining--;$('time').textContent=remaining;if(remaining<=0)end()},1000)};
+function updateCross(){let size=+$('size').value;$('sizeVal').textContent=size;$('crosshair').style.setProperty('--cs',size+'px');$('crosshair').style.setProperty('--cc',$('color').value);$('crosshair').style.opacity=$('dot').checked?'1':'.8'}
+$('size').oninput=updateCross;$('color').onchange=updateCross;$('dot').onchange=updateCross;updateCross();
+$('saveCross').onclick=()=>{localStorage.setItem('at_cross',JSON.stringify({size:$('size').value,color:$('color').value,dot:$('dot').checked}));$('saveCross').textContent='MIRA SALVA ✓';setTimeout(()=>$('saveCross').textContent='SALVAR MIRA',1400)};
+let c=JSON.parse(localStorage.getItem('at_cross')||'null');if(c){$('size').value=c.size;$('color').value=c.color;$('dot').checked=c.dot;updateCross()}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
